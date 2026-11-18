@@ -110,7 +110,8 @@ export function renderSection(id, item) {
             <p>${esc(p.description)}</p>
             <ul class="points">${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
             <p class="stack"><span class="k">Stack</span> ${p.tech.map(esc).join(', ')}</p>
-            ${p.github || p.demo ? `<div class="actions">${p.github ? ext(p.github, 'View on GitHub', 'solid') : ''}${p.demo ? ext(p.demo, 'Watch demo on LinkedIn') : ''}</div>` : ''}
+            ${p.github || p.demo ? `<div class="actions">${p.github ? ext(p.github, 'View on GitHub', 'solid') : ''}${p.demo ? ext(p.demo, p.demoLabel || 'Watch demo on LinkedIn') : ''}</div>` : ''}
+            ${p.demoNote ? `<p class="muted demo-note">${esc(p.demoNote)}</p>` : ''}
           </article>`,
       };
     }

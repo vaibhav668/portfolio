@@ -171,6 +171,7 @@ export function buildLandmarks(scene) {
   }
 
   // ===================== 2. Academy (education) =====================
+
   {
     const st = S.education;
     const site = new Site(ctx, st.site[0], st.site[1], st.spot[0], st.spot[1]);
@@ -188,6 +189,7 @@ export function buildLandmarks(scene) {
       const rib = site.add(new THREE.Mesh(new THREE.TorusGeometry(5, 0.07, 6, 32, Math.PI), whiteM), 0, 4.6, 0);
       rib.rotation.y = (i / 6) * Math.PI;
     }
+
     const telescope = new THREE.Group();
     const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 3.4, 12), navyM); tube.rotation.x = -1.0; telescope.add(tube);
     const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.12, 12), cyanGlow); lens.position.set(0, 1.0, -1.25); lens.rotation.x = -1.0; telescope.add(lens);
@@ -370,6 +372,19 @@ export function buildLandmarks(scene) {
     site.interact({ id: 'projects', name: 'Project Hall', prompt: 'browse all projects', action: { section: 'projects' }, station: 'projects' }, 0, 1.2, 1.6);
     // emblem builders
     const emblems = {
+      mcpshield() {
+        // a shield with a glowing check mark
+        const g = new THREE.Group();
+        const s = new THREE.Shape();
+        s.moveTo(0, 0.42); s.quadraticCurveTo(0.22, 0.36, 0.36, 0.3); s.lineTo(0.34, -0.02);
+        s.quadraticCurveTo(0.3, -0.3, 0, -0.46); s.quadraticCurveTo(-0.3, -0.3, -0.34, -0.02); s.lineTo(-0.36, 0.3);
+        s.quadraticCurveTo(-0.22, 0.36, 0, 0.42);
+        const body = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.08, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2 }), navyM);
+        body.position.z = -0.04; g.add(body);
+        const tick = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.16, 0.0, 0.07), new THREE.Vector3(-0.04, -0.13, 0.07), new THREE.Vector3(0.18, 0.15, 0.07)], false, 'catmullrom', 0);
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(tick, 24, 0.035, 6), glow(0xc6f432, 2.2)));
+        return g;
+      },
       netravaani() {
         // an eye with a bio-signal wave running through it
         const g = new THREE.Group();
@@ -437,7 +452,7 @@ export function buildLandmarks(scene) {
         return g;
       },
     };
-    const N = projects.length, R = N > 6 ? 8.6 : 7.8, SPREAD = Math.min(170, 24 * (N - 1));
+    const N = projects.length, R = N > 8 ? 9.4 : N > 6 ? 8.6 : 7.8, SPREAD = Math.min(176, 24 * (N - 1));
     projects.forEach((p, i) => {
       const a = THREE.MathUtils.degToRad(-SPREAD / 2 + (SPREAD * i) / (N - 1));
       const lx = Math.sin(a) * R, lz = -Math.cos(a) * R;

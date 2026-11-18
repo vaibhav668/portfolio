@@ -83,6 +83,31 @@ const li = (slug) => `https://www.linkedin.com/posts/vaibhav-pokhriyal-a8b08023a
 
 export const projects = [
   {
+    id: 'mcpshield',
+    name: 'MCP Shield',
+    tagline: 'Runtime security layer for MCP agents',
+    fullName: 'MCP Shield: Runtime Security for MCP Agents',
+    image: 'assets/projects/mcp-shield.jpg',
+    imageAspect: 1900 / 1038, // full dashboard screenshot
+    description:
+      'A security layer that sits between AI agents and their MCP servers. Every tool description, call and response passes through it, so poisoned tools, injected instructions and data leaks are caught before the agent acts on them.',
+    features: [
+      'Defends against tool poisoning, indirect prompt injection and data exfiltration',
+      'Four actions on every interaction: allow, block, sanitize, or pause for human approval',
+      'Layered detection: fast regex scan, an LLM judge only when unsure, and YAML-based policies',
+      "Human approval built on LangGraph's interrupt()",
+      'LangGraph agent client with a custom MCP adapter, tested against 5 custom MCP servers (3 legitimate, 2 malicious)',
+      'Evaluation on 200 labelled cases plus 32 unseen ones: 98% detection, 93% on unseen attacks, ~4% false positives',
+      'Experiment: gpt-oss-20b followed a malicious email, read a credentials file and tried to send out an API key; the shield stopped it',
+      'Live dashboard that traces each request step by step through the shield',
+    ],
+    tech: ['Python', 'LangGraph', 'LangChain', 'MCP', 'LLM-as-judge', 'YAML policies', 'gpt-oss-20b'],
+    github: 'https://github.com/vaibhav668/MCP_SHIELD',
+    demo: 'https://mcp-shield.onrender.com',
+    demoLabel: 'Open live demo',
+    demoNote: 'The demo runs on a free server, so the first load can take about a minute.',
+  },
+  {
     id: 'netravaani',
     name: 'NetraVaani',
     image: 'assets/projects/netravaani.jpg',
