@@ -11,7 +11,7 @@ export const profile = {
   status: 'Available for opportunities',
   openTo: 'Open to research collaborations, full-time roles, and freelance AI/ML projects.',
   avatar: 'assets/vaibhav.jpg',
-  resume: 'https://drive.google.com/file/d/1vUIYwoeBFYYu0WUUicep5ON1BAtVOvqV/view?usp=sharing',
+  resume: 'https://drive.google.com/file/d/1hm8VgOstmoCmthGO6Clrf1qYmCO5KL0W/view?usp=sharing',
 };
 
 export const education = [
